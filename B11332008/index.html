@@ -1,0 +1,904 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>期末00</title>
+    <link rel="stylesheet" href="./style.css">
+
+  </head>
+    
+  <body>
+  <!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>小笨 | Commission Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&family=Noto+Sans+TC:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    /* ==========================================
+       1. 全域基本設定 (像素硬核風格重置)
+       ========================================== */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Noto Sans TC', sans-serif;
+      background-color: #f0f0f0;
+      background-image: linear-gradient(rgba(0, 0, 255, 0.03) 1px, transparent 1px),
+                        linear-gradient(90deg, rgba(0, 0, 255, 0.03) 1px, transparent 1px);
+      background-size: 20px 20px;
+      color: #000000;
+      line-height: 1.5;
+    }
+
+    h1, h2, h3, .logo, .nav-menu a, .cta-btn, .badge, .marquee-title {
+      font-family: 'Press Start 2P', 'Noto Sans TC', cubic-bezier(0,0,0,1);
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+      transition: background 0.2s, transform 0.2s;
+    }
+
+    ul {
+      list-style: none;
+    }
+
+    /* ==========================================
+       2. Header 導覽列區塊
+       ========================================== */
+    .main-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 4%;
+      background-color: #ffff00;
+      position: fixed;
+      top: 0;
+      width: 100%;
+      z-index: 1000;
+      border-bottom: 4px solid #000000;
+    }
+
+    .logo {
+      font-size: 12px;
+      font-weight: bold;
+      color: #0000ff;
+    }
+
+    .nav-menu ul {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .nav-menu a {
+      font-size: 11px;
+      padding: 5px 8px;
+    }
+
+    .nav-menu a:hover {
+      background-color: #0000ff;
+      color: #ffff00;
+    }
+
+    .social-btn {
+      border: 2px solid #000000;
+      font-weight: bold;
+      box-shadow: 2px 2px 0px #000000;
+    }
+    .fb { background-color: #0000ff; color: #ffffff !important; }
+    .plurk { background-color: #ff5722; color: #ffffff !important; }
+
+    /* ==========================================
+       3. Hero 主視覺區塊
+       ========================================== */
+    .hero-section {
+      display: block;
+      height: 80vh;
+      margin-top: 60px;
+      position: relative;
+      overflow: hidden;
+      background-color: #0000ff;
+      border-bottom: 4px solid #000000;
+    }
+
+    .hero-section::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-image: url('https://lh3.googleusercontent.com/d/1fbAnfT2sniZBCLrT27tVXyORwBstRMlr');
+      background-position: center;
+      background-size: cover;
+      background-repeat: no-repeat;
+      opacity: 0.35;
+      z-index: 1;
+    }
+
+    .hero-overlay {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 20px;
+    }
+
+    .hero-content h1 {
+      font-size: 32px;
+      color: #ffff00;
+      text-shadow: 4px 4px 0px #000000;
+      margin-bottom: 15px;
+      letter-spacing: -1px;
+    }
+
+    .hero-avatar {
+      width: 120px;
+      height: 120px;
+      margin: 0 auto 20px auto;
+      border: 4px solid #000000;
+      box-shadow: 6px 6px 0px #ffff00;
+    }
+
+    .hero-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .hero-subtitle {
+      font-family: 'Press Start 2P', sans-serif;
+      font-size: 10px;
+      color: #ffffff;
+      margin-bottom: 10px;
+      background-color: #000000;
+      display: inline-block;
+      padding: 5px 10px;
+    }
+
+    .hero-tags {
+      font-size: 16px;
+      color: #ffffff;
+      font-weight: bold;
+      text-shadow: 2px 2px 0px #000000;
+      margin-bottom: 30px;
+    }
+
+    .cta-btn {
+      display: inline-block;
+      background-color: #ffff00;
+      color: #000000;
+      padding: 12px 20px;
+      font-size: 14px;
+      font-weight: bold;
+      border: 4px solid #000000;
+      box-shadow: 4px 4px 0px #000000;
+    }
+    .cta-btn:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: 6px 6px 0px #000000;
+      background-color: #ffffff;
+    }
+
+    /* ==========================================
+       4. About 關於與須知區塊
+       ========================================== */
+    .about-section {
+      padding: 80px 4%;
+      background-color: #ffffff;
+      border-bottom: 4px solid #000000;
+    }
+
+    .about-container {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      gap: 40px;
+    }
+
+    .about-info {
+      flex: 1.2;
+    }
+
+    .about-info h2 {
+      font-size: 20px;
+      color: #0000ff;
+      margin-bottom: 20px;
+    }
+
+    .intro {
+      font-size: 15px;
+      color: #2a2a2a;
+      margin-bottom: 30px;
+    }
+
+    .about-notice {
+      flex: 0.8;
+      background-color: #ffff00;
+      padding: 25px;
+      border: 4px solid #000000;
+      box-shadow: 6px 6px 0px #0000ff;
+      align-self: flex-start;
+    }
+
+    .about-notice h3 {
+      font-size: 11px;
+      margin-bottom: 15px;
+    }
+
+    .about-notice ul {
+      padding-left: 15px;
+    }
+
+    .about-notice li {
+      margin-bottom: 12px;
+      font-size: 14px;
+      color: #000000;
+      list-style-type: square;
+    }
+
+    /* 調整移入須知後的付款方式樣式 */
+    .about-notice li.payment-item {
+      list-style-type: none;
+      margin-top: 20px;
+      padding-top: 15px;
+      border-top: 2px dashed #000000;
+    }
+    
+    .about-notice li.payment-item strong {
+      font-size: 14px;
+      display: block;
+      margin-bottom: 5px;
+    }
+
+    /* ==========================================
+       5. Gallery 委託方案區塊
+       ========================================== */
+    .gallery-section {
+      padding: 80px 4%;
+      background-color: #f0f0f0;
+    }
+
+    .gallery-container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: 22px;
+      color: #0000ff;
+      margin-bottom: 10px;
+    }
+
+    .section-subtitle {
+      text-align: center;
+      font-family: 'Press Start 2P', sans-serif;
+      font-size: 10px;
+      color: #888888;
+      margin-bottom: 50px;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);  
+      gap: 30px;
+    }
+
+    .gallery-card {
+      background-color: #ffffff;
+      border: 4px solid #000000;
+      box-shadow: 6px 6px 0px #000000;
+      position: relative;
+      cursor: pointer;
+    }
+
+    .gallery-card:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: 8px 8px 0px #0000ff;
+    }
+
+    .badge {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background-color: #0000ff;
+      color: white;
+      padding: 6px 8px;
+      font-size: 8px;
+      border: 2px solid #000000;
+      z-index: 10;
+    }
+
+    .surprise-badge {
+      background-color: #ffff00;
+      color: #000000;
+    }
+
+    .card-img {
+      width: 100%;
+      height: 220px;
+      border-bottom: 4px solid #000000;
+      background-color: #2a2a2a;
+    }
+
+    .card-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .card-text {
+      padding: 20px;
+    }
+
+    .card-text h3 {
+      font-size: 14px;
+      margin-bottom: 12px;
+      color: #000000;
+    }
+
+    .price {
+      font-size: 15px;
+      font-weight: bold;
+      color: #0000ff;
+    }
+
+    .note {
+      font-size: 13px;
+      color: #666666;
+      margin-bottom: 15px;
+    }
+
+    .process {
+      margin-top: 10px;
+      padding-top: 15px;
+      border-top: 2px dashed #000000;
+    }
+
+    .process h4 {
+      font-size: 12px;
+      color: #000000;
+      margin-bottom: 5px;
+    }
+
+    .process p {
+      font-size: 13px;
+      color: #2a2a2a;
+    }
+
+    .sub-note {
+      margin-top: 10px;
+      font-family: 'Press Start 2P', sans-serif;
+      font-size: 8px !important;
+      color: #0000ff !important;
+    }
+
+    .alert-text {
+      color: #ff5722 !important;
+    }
+
+    /* ==========================================
+       6. 橫向流動作品牆 (純 CSS 無限跑馬燈)
+       ========================================== */
+    .marquee-section {
+      padding: 50px 0;
+      background-color: #000000;
+      overflow: hidden;
+      border-top: 4px solid #000000;
+      border-bottom: 4px solid #000000;
+    }
+
+    .marquee-title {
+      text-align: center;
+      font-size: 14px;
+      margin-bottom: 25px;
+      color: #ffff00;
+    }
+
+    .marquee-wrapper {
+      width: 100%;
+      overflow: hidden;
+      display: flex;
+    }
+
+    .marquee-track {
+      display: flex;
+      gap: 15px;
+      animation: scrollMarquee 25s linear infinite; 
+    }
+
+    .marquee-track img {
+      width: 260px;
+      height: 180px;
+      object-fit: cover;
+      border: 3px solid #ffffff;
+    }
+
+    .marquee-track:hover {
+      animation-play-state: paused;
+    }
+
+    @keyframes scrollMarquee {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(calc(-50% - 7.5px)); }
+    }
+
+    /* ==========================================
+       7. Gallery 彈窗 Block 樣式 & 燈箱樣式
+       ========================================== */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 255, 0.2);
+      z-index: 2000;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      backdrop-filter: blur(2px);
+    }
+
+    .modal-block {
+      background-color: #ffffff;
+      width: 100%;
+      max-width: 750px;
+      max-height: 85vh;
+      overflow-y: auto;
+      border: 4px solid #000000;
+      box-shadow: 10px 10px 0px #000000;
+      position: relative;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 15px;
+      right: 25px;
+      font-size: 14px;
+      font-weight: bold;
+      color: #ffff00;
+      background-color: #000000;
+      padding: 5px 10px;
+      cursor: pointer;
+      z-index: 10;
+    }
+    .modal-close:hover { background-color: #0000ff; color: #ffffff; }
+
+    .modal-hero-img {
+      width: 100%;
+      height: 260px;
+      border-bottom: 4px solid #000000;
+    }
+    .modal-hero-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .modal-info-content {
+      padding: 25px 30px;
+    }
+    .modal-info-content h2 {
+      font-size: 16px;
+      margin-bottom: 20px;
+      color: #0000ff;
+    }
+    .modal-meta-grid {
+      background-color: #f0f0f0;
+      padding: 15px;
+      border: 2px solid #000000;
+      box-shadow: 4px 4px 0px #000000;
+      margin-bottom: 25px;
+    }
+    .meta-item {
+      font-size: 14px;
+      margin-bottom: 8px;
+      color: #000000;
+    }
+    .modal-desc {
+      font-size: 14px;
+      color: #2a2a2a;
+    }
+
+    .modal-gallery-sub {
+      padding: 0 30px 30px 30px;
+    }
+    .modal-gallery-sub h3 {
+      font-size: 11px;
+      margin-bottom: 15px;
+      color: #000000;
+    }
+    .sub-works-flex {
+      display: flex;
+      gap: 10px;
+      overflow-x: auto;
+      padding-bottom: 10px;
+    }
+    .sub-works-flex img {
+      width: 120px;
+      height: 90px;
+      object-fit: cover;
+      border: 2px solid #000000;
+    }
+    .sub-works-flex img:hover {
+      transform: scale(1.05);
+      border-color: #0000ff;
+    }
+
+    .alert-box {
+      border: 2px dashed #ff5722;
+      padding: 10px;
+      background-color: #fff0ea;
+    }
+
+    /* 驚喜包與跑馬燈看原圖專用的燈箱樣式 */
+    .viewer-backdrop {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.95);
+      z-index: 3000;
+      justify-content: center;
+      align-items: center;
+    }
+    .viewer-img {
+      max-width: 90%;
+      max-height: 85vh;
+      object-fit: contain;
+      border: 4px solid #ffff00;
+      box-shadow: 8px 8px 0px #0000ff;
+    }
+    .viewer-close {
+      position: absolute;
+      top: 20px;
+      right: 25px;
+      font-family: 'Press Start 2P', sans-serif;
+      font-size: 30px;
+      color: #ffff00;
+      cursor: pointer;
+      z-index: 3010;
+    }
+    .surprise-clickable-img {
+      cursor: zoom-in;
+    }
+
+    /* ==========================================
+       8. Footer 頁尾區塊
+       ========================================== */
+    .main-footer {
+      text-align: center;
+      padding: 30px 20px;
+      background-color: #000000;
+      color: #ffffff;
+      font-size: 12px;
+      border-top: 4px solid #000000;
+    }
+    .system-foot {
+      font-family: 'Press Start 2P', sans-serif;
+      font-size: 8px;
+      color: #ffff00;
+      margin-top: 10px;
+    }
+
+    /* ==========================================
+       9. RWD 響應式斷點佈局處理
+       ========================================== */
+    @media (max-width: 992px) {
+      .gallery-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 768px) {
+      .main-header {
+        flex-direction: column;
+        gap: 10px;
+        padding: 10px;
+      }
+      
+      .nav-menu ul {
+        gap: 10px;
+      }
+      
+      .hero-section {
+        margin-top: 85px; 
+        height: 70vh;
+      }
+      
+      .hero-content h1 {
+        font-size: 22px;
+      }
+      
+      .about-container {
+        flex-direction: column;
+        gap: 30px;
+      }
+
+      .gallery-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .marquee-track img {
+        width: 180px;
+        height: 130px;
+      }
+      
+      .modal-info-content, .modal-gallery-sub {
+        padding: 15px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="main-header">
+    <div class="logo">[ ★ BEN ★ ]</div>
+    <nav class="nav-menu">
+      <ul>
+        <li><a href="#hero">▶ HOME</a></li>
+        <li><a href="#about">▶ ABOUT</a></li>
+        <li><a href="#gallery">▶ WORK</a></li>
+        <li><a href="https://www.facebook.com/share/18pjBDLVf1/" target="_blank" class="social-btn fb">FB</a></li>
+        <li><a href="https://www.plurk.com/Ben_ccy06" target="_blank" class="social-btn plurk">Plurk</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <section id="hero" class="hero-section">
+    <div class="hero-overlay">
+      <div class="hero-content">
+        <div class="hero-avatar">
+          <img src="https://lh3.googleusercontent.com/d/16ro6FiTDOtkO0uNR387IEBsvw5I6NPeh" alt="小笨大頭貼">
+        </div>
+        <h1>_小笨_</h1>
+        <p class="hero-subtitle">⚡ SYSTEM STATUS: COMMISSION OPEN !!! ⚡</p>
+        <p class="hero-tags">人物插畫 / 驚喜包 / 組合頁委託</p>
+        <a href="#gallery" class="cta-btn">[  查看方案  Let's go!!!   ]</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="about" class="about-section">
+    <div class="about-container">
+      <div class="about-info">
+        <h2>★ ABOUT_ME</h2>
+        <p class="intro">嗨:DDD 我是小笨！主要接非商業電腦繪圖人物插畫委託，擅長捕捉設定之間的互動與氛圍，主要在 Facebook 與噗浪活動，有興趣歡迎私訊委託！</p>
+      </div>
+      <div class="about-notice">
+        <h2>▲ 付款方式</h2>
+        <ul>
+          <li class="payment-item">
+            <li>郵局匯款</li>
+          </li>
+        </ul>
+      <br>
+        <h2>▲ 須知</h2>
+        <ul>
+          <li class="payment-item">
+          <li>絕對拒絕爭議作品！！</li>
+          <li>交稿後將作為公開範例，需保密請提早告知。</li>
+          <li>發布作品時請務必標註繪師名（小笨）。</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="gallery" class="gallery-section">
+    <div class="gallery-container">
+      <h2 class="section-title">✦ GALLERY & MODE ✦</h2>
+      <p class="section-subtitle">SELECT YOUR MISSION CARD</p>
+       
+      <div class="gallery-grid">
+        <div class="gallery-card" onclick="openModal('modal-polaroid')">
+          <div class="badge">NEW</div>
+          <div class="card-img">
+            <img src="https://lh3.googleusercontent.com/d/1g95UtN3WnpuNOCF_9J35V46-K6qRnflU" alt="拍立得範例">
+          </div>
+          <div class="card-text">
+            <h3>《 拍立得 》</h3>
+            <p class="price">✿ 胸像 700+ / 半身 900+</p>
+            <p class="note">(依設定複雜度調整)</p>
+            <div class="process">
+              <h4>【PROCESS】</h4>
+              <p>提供設定 → 50%訂金 → 草圖 → 線稿 → 上色 → 完稿 → 尾款 → Gmail交稿</p>
+              <p class="sub-note">▶ CLICK FOR MORE DETAIL</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="gallery-card" onclick="openModal('modal-combo')">
+          <div class="badge">NEW</div>
+          <div class="card-img">
+            <img src="https://lh3.googleusercontent.com/d/1VQxKcn6C9kahMRSV6qHRFqL1eXt02vg1" alt="組合頁範例">
+          </div>
+          <div class="card-text">
+            <h3>《 組合頁塗鴉 》</h3>
+            <p class="price">✿ 1500+ / SET</p>
+            <p class="note">正比半身*1 + 三格漫畫 + 對話框*2</p>
+            <div class="process">
+              <h4>【PROCESS】</h4>
+              <p>提供設定 → 50%訂金 → 草圖 → 線稿 → 上色 → 完稿 → 尾款 → Gmail交稿</p>
+              <p class="sub-note">▶ CLICK FOR MORE DETAIL</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="gallery-card surprise-card" onclick="openModal('modal-surprise')">
+          <div class="badge surprise-badge">一鍵出圖</div>
+          <div class="card-img">
+            <img src="https://lh3.googleusercontent.com/d/1vQuibTUxKXOeIVgUx8h0fYnzsErU662_" alt="驚喜包範例">
+          </div>
+          <div class="card-text">
+            <h3>《 塗鴉驚喜包 》</h3>
+            <p class="price">✿ 胸像 700+ / 半身 900+</p>
+            <p class="note">設定越完整越好發揮！</p>
+            <div class="process">
+              <h4>【⚠️ 驚喜包特別流程】</h4>
+              <p>提供設定 → 50%訂金 → 一鍵出圖完稿 → 匯尾款 → Gmail交稿</p>
+              <p class="sub-note alert-text">🚨 點擊查看一鍵出圖規範與完整範例</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="marquee-section">
+    <h3 class="marquee-title">✦ ARCHIVE_LOADED ✦</h3>
+    <div class="marquee-wrapper">
+      <div class="marquee-track">
+        <img src="https://lh3.googleusercontent.com/d/1sFAZrU8k3HwdQDgz86vmCuxStSRIsXYP" alt="作品1" class="surprise-clickable-img" onclick="viewImage(this.src)">
+        <img src="https://lh3.googleusercontent.com/d/1JNgK3Fb6367QYY9Tu_DBT9YN7Wf0bRiu" alt="作品2" class="surprise-clickable-img" onclick="viewImage(this.src)">
+        <img src="https://lh3.googleusercontent.com/d/1HzI_yggL6YElLxIDM-gUBhr0HSEhg81T" alt="作品3" class="surprise-clickable-img" onclick="viewImage(this.src)">
+        <img src="https://lh3.googleusercontent.com/d/1gRPBoJI3VLptcBMcV83DzjEdpTdsGetx" alt="作品4" class="surprise-clickable-img" onclick="viewImage(this.src)">
+        <img src="https://lh3.googleusercontent.com/d/1IHyFFPmu1YYp_Kyo9lJV3uBlvoethVFQ" alt="作品5" class="surprise-clickable-img" onclick="viewImage(this.src)">
+        <img src="https://lh3.googleusercontent.com/d/16_SyKsOFVaSWCFSVHLHVvrrnqE9ixVrg" alt="作品6" class="surprise-clickable-img" onclick="viewImage(this.src)">
+        <img src="https://lh3.googleusercontent.com/d/1Q23h8qpzhCqUUbIjeVosFpsu0qKun-py" alt="作品7" class="surprise-clickable-img" onclick="viewImage(this.src)">
+        <img src="https://lh3.googleusercontent.com/d/1KsnKyzlKqhyFLUjbFf5V8bLY428uaVmp" alt="作品8" class="surprise-clickable-img" onclick="viewImage(this.src)">
+        <img src="https://lh3.googleusercontent.com/d/1Lx-SqhG9QJIJWC-rkGf5ODgLsY-TOVOo" alt="作品9" class="surprise-clickable-img" onclick="viewImage(this.src)">
+        <img src="https://lh3.googleusercontent.com/d/1NUzhqkbEb65DnVJ3RpaL27PKQHI8-Ut7" alt="作品10" class="surprise-clickable-img" onclick="viewImage(this.src)">
+        
+        <img src="https://lh3.googleusercontent.com/d/1sFAZrU8k3HwdQDgz86vmCuxStSRIsXYP" alt="作品1-複製" class="surprise-clickable-img" onclick="viewImage(this.src)">
+        <img src="https://lh3.googleusercontent.com/d/1JNgK3Fb6367QYY9Tu_DBT9YN7Wf0bRiu" alt="作品2-複製" class="surprise-clickable-img" onclick="viewImage(this.src)">
+        <img src="https://lh3.googleusercontent.com/d/1HzI_yggL6YElLxIDM-gUBhr0HSEhg81T" alt="作品3-複製" class="surprise-clickable-img" onclick="viewImage(this.src)">
+        <img src="https://lh3.googleusercontent.com/d/1gRPBoJI3VLptcBMcV83DzjEdpTdsGetx" alt="作品4-複製" class="surprise-clickable-img" onclick="viewImage(this.src)">
+        <img src="https://lh3.googleusercontent.com/d/1IHyFFPmu1YYp_Kyo9lJV3uBlvoethVFQ" alt="作品5-複製" class="surprise-clickable-img" onclick="viewImage(this.src)">
+        <img src="https://lh3.googleusercontent.com/d/16_SyKsOFVaSWCFSVHLHVvrrnqE9ixVrg" alt="作品6-複製" class="surprise-clickable-img" onclick="viewImage(this.src)">
+        <img src="https://lh3.googleusercontent.com/d/1Q23h8qpzhCqUUbIjeVosFpsu0qKun-py" alt="作品7-複製" class="surprise-clickable-img" onclick="viewImage(this.src)">
+        <img src="https://lh3.googleusercontent.com/d/1KsnKyzlKqhyFLUjbFf5V8bLY428uaVmp" alt="作品8-複製" class="surprise-clickable-img" onclick="viewImage(this.src)">
+        <img src="https://lh3.googleusercontent.com/d/1Lx-SqhG9QJIJWC-rkGf5ODgLsY-TOVOo" alt="作品9-複製" class="surprise-clickable-img" onclick="viewImage(this.src)">
+        <img src="https://lh3.googleusercontent.com/d/1NUzhqkbEb65DnVJ3RpaL27PKQHI8-Ut7" alt="作品10-複製" class="surprise-clickable-img" onclick="viewImage(this.src)">
+      </div>
+    </div>
+  </section>
+
+<div id="modal-polaroid" class="modal-backdrop">
+    <div class="modal-block">
+      <span class="modal-close" onclick="closeModal('modal-polaroid')">[X]</span>
+       <h1> 》》》✦  拍立得 </h1>
+      <div class="modal-hero-wrap">
+        <img src="https://lh3.googleusercontent.com/d/1g95UtN3WnpuNOCF_9J35V46-K6qRnflU" alt="拍立得大圖" class="modal-hero-img-pure">
+      </div>
+      <div class="modal-info-content">
+        <h2>《 注意事項 》</h2>
+        <div class="modal-meta-grid">
+          <div class="meta-item"><strong>基本定價：</strong>胸像 700up / 半身 900up</div>
+          <div class="meta-item"><strong>預估工期：</strong>7 至 30 個工作天</div>
+          <div class="meta-item"><strong>修改次數：</strong>草圖與線稿階段可各免費修改 2 次</div>
+        </div>
+        <p class="modal-desc">此方案專為喜歡復古拍立得框邊的委託人設計！完稿皆會附帶精美拍立得白框與手寫感文字裝飾。人物動作可指定，非常適合雙人互動或個人大頭貼展示。</p>
+      </div>
+    </div>
+  </div>
+
+  <div id="modal-combo" class="modal-backdrop">
+    <div class="modal-block">
+      <span class="modal-close" onclick="closeModal('modal-combo')">[X]</span>
+      <h1> 》》》✦  組合頁塗鴉 </h1>
+      <div class="modal-hero-wrap">
+        <img src="https://lh3.googleusercontent.com/d/1VQxKcn6C9kahMRSV6qHRFqL1eXt02vg1" alt="組合頁大圖" class="modal-hero-img-pure">
+      </div>
+      <div class="modal-info-content">
+        <h2>《 注意事項 》</h2>
+        <div class="modal-meta-grid">
+          <div class="meta-item"><strong>基本定價：</strong>1500up / 一套</div>
+          <div class="meta-item"><strong>內容包含：</strong>正比半身*1 + 三格小漫畫 + 對塊框*2</div>
+          <div class="meta-item"><strong>注意事項：</strong>小漫畫內容可以提供簡短大綱或自由發揮</div>
+        </div>
+        <p class="modal-desc">超高 CP 值的澎湃大禮包！一次打包正比與趣味小漫畫。非常適合推角互動、OC設定、或是情侶放閃小日常。</p>
+      </div>
+    </div>
+  </div>
+
+  <div id="modal-surprise" class="modal-backdrop">
+    <div class="modal-block">
+      <span class="modal-close" onclick="closeModal('modal-surprise')">[X]</span>
+      <h1> 》》》✦  驚喜包 </h1>
+      <div class="modal-hero-wrap">
+        <img src="https://lh3.googleusercontent.com/d/1vQuibTUxKXOeIVgUx8h0fYnzsErU662_" alt="驚喜包大圖" class="modal-hero-img-pure">
+      </div>
+      <div class="modal-info-content">
+        <h2>《 注意事項 》</h2>
+        <div class="modal-meta-grid">
+          <div class="meta-item alert-text"><strong>出圖模式：</strong>一鍵出圖 (不提供 any 草圖確認)</div>
+          <div class="meta-item"><strong>基本定價：</strong>胸像 700up / 半身 900up</div>
+          <div class="meta-item"><strong>修改權限：</strong>僅限「設定畫錯」可進行修正</div>
+        </div>
+        <p class="modal-desc alert-box">⚠️ 請注意：本方案為全盲盲盒驚喜包，流程跳過草圖線稿，直接交出完稿。請確認喜歡小笨的完成度風格再進行委託喔！可附帶簡單的背景或氛圍文字許願。</p>
+      </div>
+      <div class="modal-gallery-sub">
+        <h3>✦ RAW_DATA (點擊圖片可放大查看無裁切原圖)</h3>
+        <div class="sub-works-flex">
+          <img src="https://lh3.googleusercontent.com/d/12BojKKTHmgkBkACKoIbYPQjduqTwTaxY" alt="參考1" class="surprise-clickable-img" onclick="viewImage(this.src)">
+          <img src="https://lh3.googleusercontent.com/d/1BGVoSFRbG35TNPKdw8tAZeLpjriBrFeQ" alt="參考2" class="surprise-clickable-img" onclick="viewImage(this.src)">
+          <img src="https://lh3.googleusercontent.com/d/1iDzF57Fw0Mh8DwyBqUW67e5UQZniCdlk" alt="參考3" class="surprise-clickable-img" onclick="viewImage(this.src)">
+          <img src="https://lh3.googleusercontent.com/d/1Qkdfwdx-0lQD4q-O68gV3borY6KIP405" alt="參考4" class="surprise-clickable-img" onclick="viewImage(this.src)">
+          <img src="https://lh3.googleusercontent.com/d/1P-m6Qb7dtA8CS4sw3gki4XdUD6J-_xpD" alt="參考5" class="surprise-clickable-img" onclick="viewImage(this.src)">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="imageViewer" class="viewer-backdrop" onclick="closeViewer()">
+    <span class="viewer-close" onclick="closeViewer()">[X]</span>
+    <img id="viewerTarget" class="viewer-img" src="" alt="完整原圖內容">
+  </div>
+
+  <footer class="main-footer">
+    <p>© 2026 BEN_STUDIO. ALL RIGHTS RESERVED.</p>
+    <p class="system-foot">ｽﾞｲ₍₍ (ง ˘ω˘ )ว ⁾⁾ ⁽⁽ 〪ɾ( ˘ω˘ 〫ɩ ) ₎₎ｽﾞｲ</p>
+  </footer>
+
+  <script>
+    function openModal(modalId) {
+      document.getElementById(modalId).style.display = 'flex';
+      document.body.style.overflow = 'hidden';
+    }
+    function closeModal(modalId) {
+      document.getElementById(modalId).style.display = 'none';
+      document.body.style.overflow = 'auto';
+    }
+    function viewImage(imgSrc) {
+      const viewer = document.getElementById('imageViewer');
+      const viewerImg = document.getElementById('viewerTarget');
+      viewerImg.src = imgSrc;
+      viewer.style.display = 'flex';
+    }
+    function closeViewer() {
+      document.getElementById('imageViewer').style.display = 'none';
+    }
+    window.onclick = function(event) {
+      if (event.target.classList.contains('modal-backdrop')) {
+        event.target.style.display = 'none';
+        document.body.style.overflow = 'auto';
+      }
+    }
+  </script>
+</body>
+</html>
+    
+  </body>
+  
+</html>
